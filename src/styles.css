@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-ink: #03100c;
+  --color-line: #ffffff2e;
+  --color-mute: #bcd8cb;
+  --color-mint: #8df0bd;
+}
+
+/* celular deitado */
+@custom-variant short (@media (orientation: landscape) and (height < 32rem));
+
+@layer base {
+  :root { --gap: 40svh; }
+  html {
+    /* aparece antes do 3D carregar e fica no lugar dele se ele falhar */
+    background:
+      radial-gradient(90vw 80vh at 72% 100%, #17734a, transparent 70%) fixed,
+      linear-gradient(120deg, #03100c 35%, #08352a) fixed,
+      var(--color-ink);
+    color: #fff;
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  @media (orientation: portrait) {
+    html {
+      background:
+        radial-gradient(120vw 45vh at 50% 22%, #17734a, transparent 75%) fixed,
+        var(--color-ink);
+    }
+    /* os links do menu param com o texto logo abaixo do objeto, e o foco nunca cai atrás dele */
+    main > section[id]:not(#top), main li[id] { scroll-margin-top: 10svh; }
+    main a { scroll-margin-block: 52svh 2rem; }
+  }
+  /* a etapa é mais alta que a tela: para no meio dela, onde está o texto */
+  @media (orientation: landscape) {
+    #projects, main li[id] { scroll-margin-top: -12.5svh; }
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-mint); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 88rem;
+  @media (orientation: portrait) {
+    max-width: 46rem;
+  }
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+@utility title {
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* Tela em pé: objeto no alto, texto embaixo. Deitada: lado a lado. A cena 3D usa a mesma divisão. */
+@utility step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 125svh;
+  padding-block: 8rem;
+  @media (orientation: portrait) {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: var(--gap) 1.5rem;
+  }
+}
+
+@utility copy {
+  width: 100%;
+  max-width: min(34rem, 46vw);
+  @media (orientation: portrait) {
+    max-width: none;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 160ms, color 160ms;
+}
+
+@utility link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 160ms;
+  &:hover { text-decoration-color: #fff; }
+}

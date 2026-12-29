@@ -1,0 +1,9 @@
+node_modules
+dist
+test-results
+playwright-report
+.vite
+*.local
+# documentos pessoais: nunca vão para o repositório público
+*.pdf
+*.docx
